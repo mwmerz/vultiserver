@@ -6,6 +6,21 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
+
+  vultiserver:
+    build: .
+    container_name: vultiserver
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - ./vaults:/root/vaults
+      - ./config.yaml:/root/config.yaml
+
 #  asynqmon:
 #    image: hibiken/asynqmon:latest
 #    container_name: asynq-monitor
@@ -14,5 +29,6 @@ services:
 #    depends_on:
 #      - redis
 #    platform: linux/arm64
+
 volumes:
   redis_data:

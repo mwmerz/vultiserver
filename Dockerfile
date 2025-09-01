@@ -26,7 +26,7 @@ WORKDIR /root/
 COPY --from=builder /app/main .
 
 # Copy the configuration file
-# COPY config.yaml .
+COPY config.yaml .
 
 # Expose port 8080 to the outside world
 EXPOSE 8080
